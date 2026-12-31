@@ -1,11 +1,1 @@
-{
-  "framework": "vite",
-  "installCommand": "npm ci",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "functions": {
-    "api/gemini.js": {
-      "maxDuration": 60
-    }
-  }
-}
+{ "framework": null, "buildCommand": null, "outputDirectory": "." }

@@ -1,12 +1,240 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BLACKE</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<title>olynwallz | Sites, Aplicativos e Sistemas sob medida</title>
+<meta name="description" content="Criação de sites, aplicativos e sistemas sob medida. Planos a partir de R$ 150, processo transparente do briefing à entrega.">
+<style>
+:root{--bg:#0a0a0a;--bg2:#111;--line:#232323;--tx:#f4f4f4;--mut:#9a9a9a;--ac:#e10600}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{width:100%;padding:0 clamp(18px,5vw,72px)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:900;letter-spacing:.04em;white-space:nowrap}.logo b{color:var(--ac)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+nav ul a{color:var(--mut);transition:.2s;white-space:nowrap}nav ul a:hover{color:var(--tx)}
+.btn{display:inline-block;background:var(--ac);color:#fff;font-weight:800;padding:14px 28px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;white-space:nowrap;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(225,6,0,.35)}
+.btn.o{background:none;border:1px solid var(--line);color:var(--tx)}.btn.o:hover{border-color:var(--ac);box-shadow:none}
+section{padding:110px 0;border-top:1px solid var(--line)}
+.tag{color:var(--ac);font-weight:800;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;white-space:nowrap}
+h2{font-size:clamp(1.5rem,4.2vw,3.4rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+.sub{color:var(--mut);font-size:clamp(.95rem,1.5vw,1.15rem);margin-bottom:56px}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;border:0;position:relative;
+background:radial-gradient(ellipse 70% 50% at 80% 20%,rgba(225,6,0,.18),transparent 60%),var(--bg)}
+.hero h1{font-size:clamp(2rem,8.4vw,8rem);font-weight:900;line-height:.98;letter-spacing:-.04em;text-transform:uppercase}
+.hero h1 span{color:transparent;-webkit-text-stroke:2px var(--ac)}
+.hero p{max-width:760px;color:var(--mut);font-size:clamp(1rem,1.6vw,1.3rem);margin:28px 0 38px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:80px;border:1px solid var(--line)}
+.stats div{padding:26px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font-size:clamp(1.4rem,3vw,2.4rem);color:var(--ac)}.stats small{color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+/* marquee */
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ac);padding:14px 0}
+.mq div{display:flex;gap:48px;width:max-content;animation:m 28s linear infinite;font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;white-space:nowrap}
+@keyframes m{to{transform:translateX(-50%)}}
+/* grids */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.g3>div{background:var(--bg);padding:38px 32px;transition:.25s}.g3>div:hover{background:var(--bg2)}
+.ic{font-size:2rem;margin-bottom:18px}
+h3{font-size:1.2rem;margin-bottom:10px}
+.g3 p{color:var(--mut);font-size:.95rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about p{color:var(--mut);margin-bottom:18px;font-size:1.05rem}.about p strong{color:var(--tx)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chips span{border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:.85rem;color:var(--mut)}
+/* processo */
+.steps{counter-reset:s;display:grid;gap:0;border:1px solid var(--line)}
+.step{display:grid;grid-template-columns:90px 1fr 220px;gap:28px;align-items:center;padding:30px 32px;border-bottom:1px solid var(--line);transition:.25s}
+.step:last-child{border:0}.step:hover{background:var(--bg2)}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:2.6rem;font-weight:900;color:var(--ac)}
+.step h3{margin:0 0 4px}.step p{color:var(--mut);font-size:.95rem}
+.step em{font-style:normal;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;text-align:right}
+/* precos */
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid var(--line);background:var(--bg2);padding:40px 32px;display:flex;flex-direction:column;position:relative}
+.card.hot{border-color:var(--ac);box-shadow:0 0 60px rgba(225,6,0,.15)}
+.card .bd{position:absolute;top:-13px;left:32px;background:var(--ac);font-size:.7rem;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.card h3{text-transform:uppercase;letter-spacing:.1em;font-size:.95rem;color:var(--mut)}
+.price{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:900;margin:12px 0 6px;white-space:nowrap}.price small{font-size:.9rem;color:var(--mut);font-weight:500}
+.card>p{color:var(--mut);font-size:.92rem;margin-bottom:22px}
+.card ul{list-style:none;margin-bottom:30px;flex:1}
+.card li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}.card li::before{content:"✓ ";color:var(--ac);font-weight:900}
+.card .btn{text-align:center}
+.note{margin-top:34px;border:1px dashed var(--line);padding:22px 28px;color:var(--mut);font-size:.95rem}.note b{color:var(--tx)}
+/* mercado */
+.tb{width:100%;border-collapse:collapse;border:1px solid var(--line);font-size:.95rem}
+.tb th,.tb td{padding:16px 22px;text-align:left;border-bottom:1px solid var(--line)}
+.tb th{color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;background:var(--bg2)}
+.tb td:last-child{color:var(--ac);font-weight:800}
+.src{margin-top:16px;color:var(--mut);font-size:.8rem}.src a{text-decoration:underline}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:22px 4px}summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--ac);font-size:1.4rem;line-height:1}details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:12px;max-width:900px}
+/* contato */
+.ct{text-align:left;background:radial-gradient(ellipse 60% 80% at 20% 100%,rgba(225,6,0,.2),transparent 60%)}
+.ct h2{font-size:clamp(1.8rem,6vw,5rem)}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--ac);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 10px 30px rgba(225,6,0,.5)}
+.rv{opacity:0;transform:translateY(30px);transition:.8s}.rv.in{opacity:1;transform:none}
+@media(max-width:980px){
+nav ul{display:none}
+.g3,.pr{grid-template-columns:1fr}.about{grid-template-columns:1fr;gap:30px}
+.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.step{grid-template-columns:60px 1fr;gap:16px}.step em{grid-column:2;text-align:left}.step::before{font-size:1.8rem}
+.tb{display:block;overflow-x:auto;white-space:nowrap}
+section{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+  <a href="#topo" class="logo">olyn<b>wallz</b></a>
+  <ul><li><a href="#sobre">Sobre</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#processo">Processo</a></li><li><a href="#precos">Preços</a></li><li><a href="#faq">Dúvidas</a></li></ul>
+  <a class="btn" href="#contato">Orçamento</a>
+</div></nav>
+
+<header class="hero" id="topo"><div class="w">
+  <h1>Seu site.<br>Seu app.<br><span>Seu sistema.</span></h1>
+  <p>Eu crio sites, aplicativos e sistemas sob medida. Rápido, bonito e do jeito que o seu negócio precisa, com preço claro desde o primeiro contato.</p>
+  <div class="cta"><a class="btn" href="#contato">Pedir orçamento grátis</a><a class="btn o" href="#precos">Ver preços</a></div>
+  <div class="stats">
+    <div><b>R$ 150</b><small>Projetos a partir de</small></div>
+    <div><b>100%</b><small>Sob medida</small></div>
+    <div><b>Mobile</b><small>Funciona em qualquer tela</small></div>
+    <div><b>Suporte</b><small>Depois da entrega</small></div>
+  </div>
+</div></header>
+
+<div class="mq"><div>
+  <span>Sites</span><span>★</span><span>Aplicativos</span><span>★</span><span>Sistemas</span><span>★</span><span>Landing Pages</span><span>★</span><span>Automações</span><span>★</span><span>Lojas Virtuais</span><span>★</span>
+  <span>Sites</span><span>★</span><span>Aplicativos</span><span>★</span><span>Sistemas</span><span>★</span><span>Landing Pages</span><span>★</span><span>Automações</span><span>★</span><span>Lojas Virtuais</span><span>★</span>
+</div></div>
+
+<section id="sobre"><div class="w rv">
+  <div class="tag">Quem sou eu</div>
+  <h2>Eu sou o olynwallz. Transformo ideias em projetos que funcionam.</h2>
+  <p class="sub">Desenvolvedor focado em resultado: o que eu entrego precisa vender, organizar ou facilitar a vida de quem usa.</p>
+  <div class="about">
+    <div>
+      <p><strong>Eu crio aplicativos, sites e sistemas</strong> para quem quer sair do papel, de pequenos negócios a projetos maiores.</p>
+      <p>Cada cliente é diferente, então <strong>cada projeto é feito do zero</strong> para o seu objetivo, sem modelo genérico e sem enrolação.</p>
+      <p>Você acompanha tudo, aprova cada etapa e só avança quando estiver satisfeito.</p>
+    </div>
+    <div>
+      <h3>Tecnologias e áreas</h3>
+      <div class="chips"><span>HTML / CSS / JS</span><span>React</span><span>Node.js</span><span>Apps Android e iOS</span><span>Painéis administrativos</span><span>Bancos de dados</span><span>APIs e integrações</span><span>Pagamentos (Pix, cartão)</span><span>WhatsApp</span><span>SEO</span><span>Hospedagem e domínio</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="servicos"><div class="w rv">
+  <div class="tag">O que eu faço</div>
+  <h2>Do básico ao sistema completo.</h2>
+  <p class="sub">Escolha o que precisa. Se não souber, me conte a ideia e eu indico o melhor caminho.</p>
+  <div class="g3">
+    <div><div class="ic">🌐</div><h3>Sites e Landing Pages</h3><p>Site institucional, portfólio ou página de vendas rápida, responsiva e pronta para aparecer no Google.</p></div>
+    <div><div class="ic">📱</div><h3>Aplicativos</h3><p>Apps para Android e iOS com login, notificações, painel e tudo que o seu projeto exigir.</p></div>
+    <div><div class="ic">⚙️</div><h3>Sistemas sob medida</h3><p>Controle de clientes, estoque, agendamentos, financeiro e o que a sua rotina pedir.</p></div>
+    <div><div class="ic">🛒</div><h3>Lojas virtuais</h3><p>Catálogo, carrinho, pagamento por Pix e cartão e gestão de pedidos.</p></div>
+    <div><div class="ic">🤖</div><h3>Automações e bots</h3><p>Atendimento automático, integrações com WhatsApp e rotinas que economizam o seu tempo.</p></div>
+    <div><div class="ic">🛠️</div><h3>Manutenção e suporte</h3><p>Ajustes, atualizações, backup e segurança para o seu projeto continuar no ar.</p></div>
+  </div>
+</div></section>
+
+<section id="processo"><div class="w rv">
+  <div class="tag">Como funciona</div>
+  <h2>Processo simples, sem surpresas.</h2>
+  <p class="sub">Você sabe em que etapa está, quanto vai pagar e quando recebe.</p>
+  <div class="steps">
+    <div class="step"><div><h3>Conversa e briefing</h3><p>Você conta a ideia, o público e o objetivo. Eu faço as perguntas certas e entendo o que realmente importa.</p></div><em>Mesmo dia</em></div>
+    <div class="step"><div><h3>Proposta e preço fechado</h3><p>Escopo, prazo e valor por escrito. O que combinamos é o que você paga, sem taxa escondida.</p></div><em>1 a 2 dias</em></div>
+    <div class="step"><div><h3>Design e protótipo</h3><p>Você vê como vai ficar antes de eu programar. Cores, textos e telas aprovados por você.</p></div><em>2 a 5 dias</em></div>
+    <div class="step"><div><h3>Desenvolvimento</h3><p>Hora de construir. Você recebe atualizações e pode testar uma versão durante o caminho.</p></div><em>3 a 30 dias</em></div>
+    <div class="step"><div><h3>Testes e ajustes</h3><p>Testo em celular e computador, corrijo detalhes e faço os ajustes que você pedir.</p></div><em>1 a 3 dias</em></div>
+    <div class="step"><div><h3>Publicação e entrega</h3><p>Coloco no ar (domínio e hospedagem), te explico como usar e entrego tudo na sua mão.</p></div><em>1 dia</em></div>
+    <div class="step"><div><h3>Suporte pós-entrega</h3><p>Dúvida ou problema depois de entregue? Eu continuo por perto para resolver.</p></div><em>Contínuo</em></div>
+  </div>
+</div></section>
+
+<section id="precos"><div class="w rv">
+  <div class="tag">Investimento</div>
+  <h2>Preço justo para cada tamanho de projeto.</h2>
+  <p class="sub">O valor depende do que você precisa. Estes são os pontos de partida.</p>
+  <div class="pr">
+    <div class="card"><h3>Básico</h3><div class="price">R$ 150 <small>a partir de</small></div><p>Para começar ou testar uma ideia.</p>
+      <ul><li>Site simples ou app básico</li><li>1 a 3 telas / seções</li><li>Layout responsivo</li><li>Botão de WhatsApp</li><li>1 rodada de ajustes</li></ul>
+      <a class="btn o" href="#contato">Quero o básico</a></div>
+    <div class="card hot"><span class="bd">Mais pedido</span><h3>Intermediário</h3><div class="price">R$ 450 <small>a partir de</small></div><p>Para negócios que querem se destacar.</p>
+      <ul><li>Site completo ou app médio</li><li>Até 8 telas / seções</li><li>Design personalizado</li><li>Formulários e integrações</li><li>SEO básico para o Google</li><li>Painel simples de edição</li><li>2 rodadas de ajustes</li></ul>
+      <a class="btn" href="#contato">Quero o intermediário</a></div>
+    <div class="card"><h3>Avançado</h3><div class="price">Sob consulta</div><p>Para projetos grandes e sistemas completos.</p>
+      <ul><li>Sistema ou app completo</li><li>Login, painel e banco de dados</li><li>Pagamentos e integrações</li><li>Regras de negócio específicas</li><li>Prazo e valor após análise</li><li>Suporte dedicado</li></ul>
+      <a class="btn o" href="#contato">Pedir análise</a></div>
+  </div>
+  <div class="note"><b>Importante:</b> o valor final depende do que você pedir. Um projeto "básico" pode ser mais simples ou maior que outro; por isso cada caso é analisado e você recebe o preço fechado antes de começar.</div>
+
+  <div style="margin-top:90px">
+    <div class="tag">Referência de mercado</div>
+    <h2>Quanto o mercado costuma cobrar</h2>
+    <p class="sub">Valores médios no Brasil em 2026, para você comparar com a minha proposta.</p>
+    <table class="tb">
+      <tr><th>Serviço</th><th>Freelancer / Agência (média)</th><th>Comigo</th></tr>
+      <tr><td>Site simples</td><td>R$ 400 a R$ 2.000</td><td>a partir de R$ 150</td></tr>
+      <tr><td>Site profissional completo</td><td>R$ 800 a R$ 6.000</td><td>a partir de R$ 450</td></tr>
+      <tr><td>Agência (site)</td><td>R$ 3.000 a R$ 30.000+</td><td>sob consulta</td></tr>
+      <tr><td>Aplicativo</td><td>R$ 10.000 a R$ 50.000+</td><td>sob consulta</td></tr>
+      <tr><td>Manutenção mensal</td><td>R$ 150 a R$ 400</td><td>combinado</td></tr>
+    </table>
+    <p class="src">Fontes de referência: <a href="https://www.cronoshare.com.br/quanto-custa/criar-site" target="_blank" rel="noopener">Cronoshare</a>, <a href="https://www.infinitepay.io/blog/quanto-custa-criar-um-site" target="_blank" rel="noopener">InfinitePay</a>, <a href="https://www.cronoshare.com.br/quanto-custa/desenvolver-app" target="_blank" rel="noopener">Cronoshare (apps)</a>. Valores variam muito conforme o projeto.</p>
+  </div>
+</div></section>
+
+<section id="faq"><div class="w rv">
+  <div class="tag">Dúvidas</div>
+  <h2>Perguntas frequentes.</h2>
+  <p class="sub">Se a sua não estiver aqui, é só chamar.</p>
+  <details><summary>Em quanto tempo fica pronto?</summary><p>Projetos básicos ficam prontos em poucos dias. Os médios levam de 1 a 3 semanas e os maiores têm prazo definido na proposta.</p></details>
+  <details><summary>Como funciona o pagamento?</summary><p>Normalmente metade para começar e metade na entrega. Aceito Pix e posso combinar outras formas.</p></details>
+  <details><summary>Domínio e hospedagem estão incluídos?</summary><p>Eu cuido da publicação. O domínio e a hospedagem têm custo anual próprio, e eu te oriento nas opções mais baratas.</p></details>
+  <details><summary>Posso pedir mudanças depois?</summary><p>Sim. Cada plano inclui rodadas de ajustes, e depois da entrega você pode contratar manutenção.</p></details>
+  <details><summary>O site vai funcionar no celular?</summary><p>Sim, todos os projetos são feitos para celular, tablet e computador.</p></details>
+</div></section>
+
+<section id="contato" class="ct"><div class="w rv">
+  <div class="tag">Vamos conversar</div>
+  <h2>Pronto para tirar a sua ideia do papel?</h2>
+  <p class="sub">Me chame e receba uma proposta sem compromisso.</p>
+  <div class="cta">
+    <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    <a class="btn o" id="mailBtn" href="#">Enviar e-mail</a>
+  </div>
+</div></section>
+
+<footer><div class="w"><span>© <span id="y"></span> olynwallz</span><span>Sites · Aplicativos · Sistemas</span></div></footer>
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+// ===== EDITE AQUI =====
+const WHATSAPP = "5500000000000"; // DDI+DDD+número, só dígitos
+const EMAIL = "seu@email.com";
+// ======================
+const msg = encodeURIComponent("Olá! Vi seu site e quero um orçamento.");
+const wa = `https://wa.me/${WHATSAPP}?text=${msg}`;
+waBtn.href = waFloat.href = wa;
+mailBtn.href = `mailto:${EMAIL}?subject=Orçamento`;
+y.textContent = new Date().getFullYear();
+const io = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add("in")), {threshold:.08});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+</script>
+</body>
 </html>
