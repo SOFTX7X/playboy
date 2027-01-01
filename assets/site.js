@@ -76,10 +76,13 @@
     window.addEventListener('load',()=>{loadBar.hidden=true;},{once:true});
     setTimeout(()=>{loadBar.hidden=true;},3500);
   }
-  // Keep the currently visible section when changing language, even after manual scrolling.
+  // Preserve intentional anchor navigation when switching locales. When the
+  // visitor has only scrolled, use the currently visible section instead.
   document.querySelectorAll('a[data-language]').forEach(a=>a.addEventListener('click',()=>{
-    const section=[...document.querySelectorAll('main section[id]')].reverse().find(el=>
-      el.getBoundingClientRect().top<=Math.max(100,innerHeight*.25));
+    const anchor=document.getElementById(location.hash.slice(1));
+    const visible=[...document.querySelectorAll('main section[id]')].reverse().find(el=>
+      el.getBoundingClientRect().top<=Math.max(100,window.innerHeight*.4));
+    const section=anchor && anchor.matches('main section[id]') ? anchor : visible;
     const url=new URL(a.href);
     url.hash=section?section.id:'';
     a.href=url.href;
