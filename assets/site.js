@@ -1,10 +1,9 @@
 /* Shared interactions for the Portuguese and English pages.
-   Spring and rolling-text navigation adapted from WWV Biblioteca (nav-moderna-rolante).
    Pointer-tracked card lighting adapted from WWV Biblioteca (cards-spotlight). */
 (() => {
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 1011px)');
+  const desktop = matchMedia('(min-width: 931px)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
   const menu = document.querySelector('.menu-toggle');
@@ -25,43 +24,6 @@
   });
   menuBody.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   desktop.addEventListener('change', () => setMenu(false));
-
-  // WWV's critically damped spring, applied only to progressive-enhancement nav effects.
-  function spring(k, c, m = 1) {
-    const pts = [], dt = 1 / 240;
-    let x = 0, v = 0, settledAt = 0;
-    for (let i = 0; i < 240 * 4; i++) {
-      const a = (-k * (x - 1) - c * v) / m;
-      v += a * dt; x += v * dt; pts.push(x);
-      if (Math.abs(x - 1) < .0015 && Math.abs(v) < .02) { settledAt = pts.length; break; }
-    }
-    const n = settledAt || pts.length, step = Math.max(1, Math.floor(n / 48)), out = [];
-    for (let i = 0; i < n; i += step) out.push(pts[i].toFixed(4));
-    out.push('1');
-    return {css: 'linear(' + out.join(',') + ')', ms: Math.round(n * dt * 1000)};
-  }
-  if (!reduce.matches && finePointer.matches) {
-    const rsp = spring(((2 * Math.PI) / .4) ** 2, 2 * (2 * Math.PI) / .4);
-    if (CSS.supports('transition-timing-function', rsp.css)) {
-      document.documentElement.style.setProperty('--spring', rsp.css);
-      document.documentElement.style.setProperty('--spring-ms', rsp.ms + 'ms');
-    }
-    document.querySelectorAll('[data-rolling]').forEach(link => {
-      const text = link.textContent.trim();
-      const wrapper = document.createElement('span');
-      wrapper.className = 'rolling'; wrapper.setAttribute('aria-hidden', 'true');
-      const inner = document.createElement('span'); inner.className = 'rolling-inner';
-      [...text].forEach((ch, i) => {
-        const letter = document.createElement('span');
-        letter.textContent = ch === ' ' ? '\u00a0' : ch;
-        letter.style.setProperty('--d', ((.4 / Math.max(1, text.length)) * i * .35).toFixed(3) + 's');
-        inner.appendChild(letter);
-      });
-      wrapper.appendChild(inner);
-      link.setAttribute('aria-label', text);
-      link.replaceChildren(wrapper);
-    });
-  }
 
   // Keep the current section when switching languages. Both versions are fully static pages.
   const localeLinks = document.querySelectorAll('a[data-language]');
@@ -145,7 +107,23 @@
       lang.messageType + ': ' + project.options[project.selectedIndex].text;
     if (plan.value !== '') message += '\n' + lang.messagePlan + ': ' + plan.options[plan.selectedIndex].text;
     message += '\n\n' + lang.messageDetails + ': ' + details;
-    location.href = 'https://wa.me/5592981083928?text=' + encodeURIComponent(message);
+    const email = event.submitter && event.submitter.value === 'email';
+    if (email) {
+      const subject = pt ? 'Solicitação de orçamento' : 'Project quote request';
+      location.href = 'mailto:olynwillz@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+    } else {
+      location.href = 'https://wa.me/5592981083928?text=' + encodeURIComponent(message);
+    }
+  });
+  const copy = document.querySelector('.copy-email');
+  const status = document.querySelector('.copy-status');
+  if (copy && status) copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.email);
+      status.textContent = copy.dataset.copied;
+    } catch {
+      status.textContent = copy.dataset.failed;
+    }
   });
   document.getElementById('year').textContent = String(new Date().getFullYear());
 })();

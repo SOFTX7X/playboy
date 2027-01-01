@@ -4,7 +4,7 @@
 
 // ---- troque aqui ----
 const BG = {
-  colors: ['rgb(13, 25, 17)', 'rgb(28, 58, 34)', 'rgb(57, 100, 51)', 'rgb(204, 240, 149)', 'rgb(110, 145, 79)', 'rgb(47, 83, 49)', 'rgb(13, 25, 17)'],   // do mais escuro ao mais claro
+  colors: ['rgb(18, 7, 13)', 'rgb(52, 12, 28)', 'rgb(98, 20, 47)', 'rgb(182, 82, 117)', 'rgb(116, 40, 67)', 'rgb(65, 15, 36)', 'rgb(18, 7, 13)'],   // do mais escuro ao mais claro
   speed: 0.07, scale: 0.60, seed: 648, turbAmp: 0.52, turbFreq: 1.05, turbIter: 6, waveFreq: 3.3,
   dither: 0.025, exposure: 0.95, contrast: 1.05, saturation: 0.95,
 };
