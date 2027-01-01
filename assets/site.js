@@ -57,15 +57,16 @@
     });
   }
 
-  const navigation = [...document.querySelectorAll('.nav-link[href^="#"]')];
+  const navigation = [...document.querySelectorAll('.nav-link[href^="#"], .nav-cta[href^="#"]')];
   let scrollFrame = false;
   function updateActive() {
-    const mark = window.scrollY + 100;
+    const mark = window.scrollY + Math.max(100, window.innerHeight * .24);
     let current = '';
     for (const link of navigation) {
       const id = link.getAttribute('href').slice(1), section = document.getElementById(id);
       if (section && section.offsetTop <= mark) current = id;
     }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) current = 'contato';
     for (const link of navigation) {
       const active = current && link.getAttribute('href') === '#' + current;
       link.classList.toggle('active', !!active);
