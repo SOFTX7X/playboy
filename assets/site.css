@@ -395,18 +395,18 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
 .concept-web-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e1e1de;padding:7px 10px;font-size:7px;color:#777}
 .concept-web-foot i{width:24px;height:2px;background:var(--wine)}
 .concept-phones{position:relative;width:85%;height:90%;max-width:295px}
-.concept-phone{position:absolute;width:107px;height:174px;top:50%;overflow:hidden;background:#f9f9f8;border:1px solid #b5b5b2;box-shadow:0 12px 20px #0005;padding:8px;font-family:"DM Sans",sans-serif;line-height:1.15}
+.concept-phone{position:absolute;width:110px;height:190px;top:50%;overflow:hidden;background:#f9f9f8;border:1px solid #b5b5b2;box-shadow:0 12px 20px #0005;padding:8px;font-family:"DM Sans",sans-serif;line-height:1.15}
 .concept-phone-back{left:calc(50% - 95px);transform:translateY(-50%) rotate(-11deg);background:#e6e6e3}
 .concept-phone-front{left:calc(50% - 14px);transform:translateY(-50%) rotate(8deg);border-color:#b2b2ad}
 .phone-status{display:flex;justify-content:space-between;font-size:7px;color:#373735}
-.phone-title{font-size:12px;font-weight:700;letter-spacing:-.03em;margin-top:12px;margin-bottom:8px;color:#1d1d1d}
+.phone-title{font-size:12px;font-weight:700;letter-spacing:-.03em;margin-top:10px;margin-bottom:7px;color:#1d1d1d}
 .phone-date{font-size:7px;letter-spacing:.03em;font-weight:600;color:#777;margin-bottom:6px}
-.phone-appointment{padding:7px;background:#eaeae8;border-left:2px solid var(--wine);margin-bottom:5px;display:flex;flex-direction:column;gap:4px}
+.phone-appointment{padding:6px;background:#eaeae8;border-left:2px solid var(--wine);margin-bottom:5px;display:flex;flex-direction:column;gap:4px}
 .phone-appointment span{font-size:7px;color:#777}
 .phone-appointment b{font-size:7.5px}
 .phone-appointment s,.phone-sheet s{height:3px;background:#bebeb9;width:70%;display:block}
 .phone-appointment.muted{border-left-color:#8b8b85}
-.phone-confirm{font-size:8px;text-align:center;background:#272727;color:white;padding:7px;margin-top:6px}
+.phone-confirm{font-size:8px;text-align:center;background:#272727;color:white;padding:6px;margin-top:5px}
 .phone-home{width:25px;height:2px;background:#888;margin:9px auto 0}
 .phone-calendar{background:#f8f8f7;padding:9px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .phone-calendar i{height:7px;background:#c6c6c2;border:1px solid #c6c6c2}
@@ -440,7 +440,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(2px,-2px)}
 .about{background:#f8f8f7;border-top:0;border-bottom:1px solid var(--line)}
 .about-grid{grid-template-columns:1.05fr .95fr;align-items:start}
 .manifesto-text{font-family:"Space Grotesk","DM Sans",sans-serif;font-size:clamp(28px,3.6vw,48px);line-height:1.12;font-weight:600;letter-spacing:-.055em;margin-top:20px;color:#353533;max-width:20ch}
-.manifesto-text .w{color:#858580;transition:color .24s}
+.manifesto-text .w{color:#6b6b67;transition:color .24s}
 .manifesto-text .w.is-active{color:#252525}
 .about h2{color:var(--muted);font-size:13px;letter-spacing:.07em;font-weight:600;text-transform:uppercase}
 .about-text .text-link{margin:0}

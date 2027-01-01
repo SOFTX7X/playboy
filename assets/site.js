@@ -170,7 +170,7 @@ const CONFIG = {
 
   const BRACKETS = '<span class="wr-c wr-c-tl" aria-hidden="true"></span><span class="wr-c wr-c-tr" aria-hidden="true"></span><span class="wr-c wr-c-bl" aria-hidden="true"></span><span class="wr-c wr-c-br" aria-hidden="true"></span>';
   // o símbolo da marca: um W
-  const mark = (x, y, s) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3.6l2.5 10.2L10.9 4h2.2l2.8 10.2L18.4 4H22l-4.7 16h-3.1L12 11.4 9.8 20H6.7z" fill="var(--wr-ink)"/></svg>`;
+  const mark = (x, y, s) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="12" r="7.5" fill="none" stroke="var(--wr-ink)" stroke-width="3.1"/><circle cx="21" cy="19" r="1.65" fill="var(--wr-accent-2)"/></svg>`;
 
   /* retratos desenhados, em tons frios para combinar com a paleta */
   const PORTRAITS = [
