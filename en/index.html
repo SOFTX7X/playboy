@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=20270101-8">
-<script defer src="../assets/site.js?v=20270101-8"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20270101-9">
+<script defer src="../assets/site.js?v=20270101-9"></script>
 
 </head>
 <body id="topo">
@@ -31,7 +31,7 @@
       <div class="nav-links"><a href="#servicos" class="nav-link">Services</a><a href="#sobre" class="nav-link">About</a><a href="#processo" class="nav-link">Process</a><a href="#precos" class="nav-link">Pricing</a><a href="#contato" class="nav-link mobile-contact">Contact</a><span class="nav-indicator" aria-hidden="true"></span></div>
     </div>
     <div class="nav-actions">
-      <div class="languages" aria-label="Language"><a href="/" hreflang="pt-BR" lang="pt-BR" data-language  aria-label="Português">PT</a><a href="/en/" hreflang="en" lang="en" data-language aria-current=page aria-label="English">EN</a></div>
+      <div class="languages" role="group" aria-label="Language"><a href="/" hreflang="pt-BR" lang="pt-BR" data-language  aria-label="Português"><span class="language-full">Português</span><span class="language-short" aria-hidden="true">PT</span></a><a href="/en/" hreflang="en" lang="en" data-language aria-current=page aria-label="English"><span class="language-full">English</span><span class="language-short" aria-hidden="true">EN</span></a></div>
       <a class="nav-cta" href="#contato">Contact</a>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-body" data-open-label="Open menu" data-close-label="Close menu"><i></i><i></i></button>
     </div>
@@ -60,7 +60,7 @@
   <section class="section services" id="servicos">
     <div class="shell">
       <div class="section-heading"><h2>Services</h2><p>From your online presence to your business operations, I develop each project with the screens and features your idea requires.</p></div>
-      <div class="services-grid"><article class="service"><div class="service-name"><h3>Websites</h3></div><p>Build a clear, fast and professional digital presence that represents your brand and makes it easy for people to get in touch.</p><ul class="bullet-list"><li>Business websites and portfolios</li><li>Landing pages and sales pages</li><li>Online stores</li></ul><a href="#contato" class="btn outline service-action" data-project="0">I need a website</a></article><article class="service"><div class="service-name"><h3>Apps</h3></div><p>Offer an intuitive experience for your customers, on mobile or in the browser, with features designed for real use.</p><ul class="bullet-list"><li>Customer-facing applications</li><li>Web applications</li><li>Digital tools and services</li></ul><a href="#contato" class="btn outline service-action" data-project="1">I need an app</a></article><article class="service"><div class="service-name"><h3>Systems</h3></div><p>Build a tool of your own to make your team’s work easier and simplify everyday tasks.</p><ul class="bullet-list"><li>Administrative dashboards</li><li>Custom records and scheduling</li><li>Integrations and automation</li></ul><a href="#contato" class="btn outline service-action" data-project="2">I need a system</a></article></div>
+      <div class="services-grid"><article class="service"><div class="service-name"><h3>Websites</h3></div><p>Build a clear, fast and professional digital presence that represents your brand and makes it easy for people to get in touch.</p><ul class="bullet-list"><li>Business websites and portfolios</li><li>Landing pages and sales pages</li><li>Online stores</li></ul><a href="#contato" class="service-action" data-project="0">I need a website</a></article><article class="service"><div class="service-name"><h3>Apps</h3></div><p>Offer an intuitive experience for your customers, on mobile or in the browser, with features designed for real use.</p><ul class="bullet-list"><li>Customer-facing applications</li><li>Web applications</li><li>Digital tools and services</li></ul><a href="#contato" class="service-action" data-project="1">I need an app</a></article><article class="service"><div class="service-name"><h3>Systems</h3></div><p>Build a tool of your own to make your team’s work easier and simplify everyday tasks.</p><ul class="bullet-list"><li>Administrative dashboards</li><li>Custom records and scheduling</li><li>Integrations and automation</li></ul><a href="#contato" class="service-action" data-project="2">I need a system</a></article></div>
     </div>
   </section>
 
@@ -98,6 +98,7 @@
       <div class="section-heading"><h2>Let’s talk.</h2><p>Tell me what you plan to create. We can talk on WhatsApp or by email and define the right solution for your project.</p></div>
       <div class="contact-grid">
       <div class="contact-copy">
+        <h3>Direct contact</h3>
         <div class="contact-directory">
           <div class="contact-method">
             <a class="contact-route" href="https://wa.me/5592981083928?text=Hi%21%20I%20found%20you%20through%20your%20website%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
@@ -131,6 +132,6 @@
   <div class="back-row"><a class="back btn outline" href="#topo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg>Back to top</a></div>
   <div class="footer-inner"><a class="brand" href="/en/">olynwallz<span class="brand-dot">.</span></a><small>© <span id="year">2027</span> olynwallz. Custom websites, apps and systems.</small></div>
 </div></footer>
-<noscript><style>.contact-form,.menu-toggle,.copy-email{display:none!important}@media(max-width:800px){.nav-body{display:block;position:static;order:3;width:100%}.nav{flex-wrap:wrap}.nav-links{flex-wrap:wrap;justify-content:center;background:transparent;padding:0}}</style></noscript>
+<noscript><style>.contact-form,.menu-toggle,.copy-email{display:none!important}@media(max-width:800px){.nav-body{display:block;position:static;grid-column:1/-1;grid-row:2;width:100%}.nav-links{flex-direction:row;flex-wrap:wrap;justify-content:center;background:transparent;padding:0}}</style></noscript>
 </body>
 </html>
