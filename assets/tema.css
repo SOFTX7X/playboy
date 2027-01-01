@@ -257,3 +257,11 @@ h2{font-size:clamp(38px,5.6vw,82px);line-height:1;letter-spacing:-.058em}
   .service{grid-template-columns:minmax(250px,.95fr) minmax(0,1.25fr) minmax(0,1fr) minmax(150px,.6fr);gap:clamp(28px,4vw,60px)}
   .service h3{font-size:clamp(30px,3.1vw,46px)}
 }
+
+/* ---------- Preços: valores na mesma linha, botões no mesmo nível ---------- */
+.plan{display:flex;flex-direction:column}
+.plan-price{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;align-self:stretch;margin:12px 0 0;text-align:left;min-height:clamp(96px,8.4vw,120px)}
+.plan-desc{margin-top:18px;margin-bottom:0}
+.plan .check-list{margin-top:22px;margin-bottom:28px}
+.plan .btn{margin-top:auto}
+@media(max-width:800px){.plan-price{min-height:0}}
