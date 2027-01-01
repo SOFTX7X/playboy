@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 931px)');
+  const desktop = matchMedia('(min-width: 801px)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
   const menu = document.querySelector('.menu-toggle');
@@ -60,7 +60,7 @@
   const navigation = [...document.querySelectorAll('.nav-link[href^="#"]')];
   let scrollFrame = false;
   function updateActive() {
-    const mark = window.scrollY + 170;
+    const mark = window.scrollY + 100;
     let current = '';
     for (const link of navigation) {
       const id = link.getAttribute('href').slice(1), section = document.getElementById(id);
