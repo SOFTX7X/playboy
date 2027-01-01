@@ -76,10 +76,13 @@
     window.addEventListener('load',()=>{loadBar.hidden=true;},{once:true});
     setTimeout(()=>{loadBar.hidden=true;},3500);
   }
+  // Keep the currently visible section when changing language, even after manual scrolling.
   document.querySelectorAll('a[data-language]').forEach(a=>a.addEventListener('click',()=>{
-    if(location.hash && document.getElementById(location.hash.slice(1))){
-      const url=new URL(a.href);url.hash=location.hash;a.href=url.href;
-    }
+    const section=[...document.querySelectorAll('main section[id]')].reverse().find(el=>
+      el.getBoundingClientRect().top<=Math.max(100,innerHeight*.25));
+    const url=new URL(a.href);
+    url.hash=section?section.id:'';
+    a.href=url.href;
   }));
 
   // Native select remains a fallback; the enhanced listbox has its own keyboard and focus behavior.
@@ -147,7 +150,7 @@
       const index=elements.indexOf(document.activeElement);
       let next=index;
       if(e.key==='Escape'){e.preventDefault();close(true);return;}
-      if(e.key==='Tab'){close();return;}
+      if(e.key==='Tab'){close(true);return;}
       if(e.key==='ArrowDown')next=(index+1)%elements.length;
       else if(e.key==='ArrowUp')next=(index+elements.length-1)%elements.length;
       else if(e.key==='Home')next=0;
