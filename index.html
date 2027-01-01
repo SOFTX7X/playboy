@@ -343,6 +343,9 @@ mark.hl--ink.on{color:var(--blue-hi)}
   .versus{grid-template-columns:1fr}
 }
 @media (max-width:760px){
+  .road{height:auto;min-height:0;padding-bottom:56px}
+  .road-board{flex:none;height:min(64svh,540px)}
+  .funil{padding-top:84px}
   .road-grid{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(6,1fr)}
   .road-head{flex-direction:column;align-items:flex-start;gap:14px}
   .road-meta{text-align:left;align-items:flex-start}
@@ -814,13 +817,15 @@ $$('.rv').forEach(el=>gsap.fromTo(el,{autoAlpha:0,y:32},{autoAlpha:1,y:0,duratio
 gsap.from('.panel3 .icon-tile',{scale:.6,autoAlpha:0,duration:.8,stagger:.15,ease:'back.out(1.6)',scrollTrigger:{trigger:'.panel3',start:'top 80%',once:true}});
 
 const road={p:0};
-gsap.timeline({scrollTrigger:{trigger:'.road',start:'top top',end:()=>'+='+(innerHeight*2.2),pin:true,scrub:.6,anticipatePin:1,onRefresh:()=>layoutRoad()}})
+const mobRoad=matchMedia('(max-width:760px)').matches;
+gsap.timeline({scrollTrigger:mobRoad?{trigger:'.road',start:'top 75%',end:'bottom 45%',scrub:.5,onRefresh:()=>layoutRoad()}:{trigger:'.road',start:'top top',end:()=>'+='+(innerHeight*2.2),pin:true,scrub:.6,anticipatePin:1,onRefresh:()=>layoutRoad()}})
   .to(road,{p:1,ease:'none',onUpdate:()=>drawRoad(road.p)}).to({},{duration:.12});
 gsap.from('.cell',{autoAlpha:0,duration:.5,stagger:{each:.015},scrollTrigger:{trigger:'.road',start:'top 75%',once:true}});
 
 (function(){
   const CFG={columns:12,mobileColumns:6,height:.85,jitter:1.6,soft:.035};
   const ml=$('#matrix'),sec=$('#precos');
+  if(matchMedia('(max-width:760px)').matches){ml.remove();return;}
   let tiles=[],th=[],last=-1,lastW=0;
   function build(){
     const W=sec.clientWidth; if(W===lastW) return; lastW=W;
